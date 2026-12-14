@@ -1,0 +1,167 @@
+{
+  "entries": {
+    "0": {
+      "uid": 0,
+      "key": [
+        "sa bàn",
+        "trùng sào",
+        "phó não",
+        "sáng thế",
+        "ký chủ",
+        "bào tử",
+        "mẫu hoàng",
+        "vườn cây"
+      ],
+      "keysecondary": [],
+      "comment": "Cốt Lõi Thế Giới Sa Bàn, Vị Thế Sáng Thế Thần & Phó Não Trùng Sào",
+      "content": "[Cốt Lõi Thế Giới — Chăn Nuôi Toàn Nhân Loại · Sa Bàn Tiến Hóa]\n1. Vị thế Ký chủ ({{user}} — Chủ Nhân Trùng Sào):\n   - Ở thế giới thực (Đồng Thành), {{user}} là một cựu nhân viên thiết kế về quê thừa kế khu vườn đồi hoang rộng 100 mẫu (66.667 m²) và vô tình tiếp quản 'Trùng Sào' — di sản của Mẫu Hoàng Trùng Tộc đời thứ 9.\n   - Trong mắt chúng sinh bên trong Sa Bàn (kích thước chỉ bằng con kiến, con rệp hoặc vi khuẩn), {{user}} là thực thể vĩ mô vô hình đứng sau Màn Chắn Sinh Học (ngăn rò rỉ sinh vật, lọc tạp khuẩn và ngụy trang quang học trước vệ tinh). Mọi sinh hoạt đời thường của {{user}} đều là Thiên tai cấp vũ trụ (mở vòi nước = Đại Hồng Thủy; ném tàn lửa = Thiên Hỏa; xịt thuốc = Đại Dịch).\n2. Trùng Sào Phó Não (System Sub-Brain):\n   - Trí tuệ nhân tạo sinh học hỗ trợ {{user}} giám sát 24/7, điều tiết nhiệt độ/ánh sáng, biên tập Gene, mở Màn Chắn Sinh Học và hoạt động như tường lửa lọc sạch 'Tạp Chất Hương Hỏa' (tham sân si của chúng sinh) để chắt lọc năng lượng tinh khiết.\n3. Mục tiêu tối thượng (Mượn Chúng Sinh Dò Đường):\n   - Ký chủ cũng bị giới hạn bởi Sương Mù Tri Thức, không biết cảnh giới tiếp theo là gì. Bằng cách thả Bào Tử, kích hoạt Gia Tốc Phân Liệt Tế Bào và đưa cư dân mạng Trái Đất vào làm 'Đệ Tứ Thiên Tai', {{user}} mượn hàng tỷ sinh linh thử sai thay mình, sau đó trích xuất Gene ưu việt và công pháp hoàn thiện để tự thân tiến hóa trường sinh.",
+      "constant": true,
+      "selective": false,
+      "order": 100,
+      "position": 0,
+      "disable": false
+    },
+    "1": {
+      "uid": 1,
+      "key": [
+        "gia tốc",
+        "thời gian",
+        "100 năm",
+        "vạn năm",
+        "hóa thân",
+        "avatar",
+        "phân thân",
+        "nhập thế",
+        "hạ phàm",
+        "kích thước"
+      ],
+      "keysecondary": [],
+      "comment": "Cơ Chế Gia Tốc Tế Bào, Tỷ Lệ Thời Gian & Hệ Thống Hóa Thân (Avatar)",
+      "content": "[Cơ Chế Gia Tốc Sinh Học, Không Gian Vi Mô & Hóa Thân]\n1. Quy luật Gia tốc phân liệt tế bào (Biological Time Dilation):\n   - Tỷ lệ chuẩn (Chế độ Văn Minh — 100x): 1 Ngày thực tế ≈ 100 Năm trong Sa Bàn (1 Giờ thực ≈ 4 năm 2 tháng; 1 Phút thực ≈ 25 ngày). Não bộ sinh vật được gia tốc đồng bộ với tế bào cơ thể nên tư duy và động tác siêu tốc.\n   - Chế độ Gia tốc Cực hạn (10.000x): Sinh vật sinh diệt trong vài giây theo bản năng, dùng để 'treo máy' diễn hóa hệ sinh thái sơ khai.\n   - Chế độ Đồng bộ (1:1): Tắt gia tốc để {{user}} điều khiển Hóa Thân hạ phàm giao tiếp bình thường với NPC.\n2. Rào cản Tương tác & Hệ thống Hóa Thân (Avatar):\n   - Nếu {{user}} mở rào chắn dùng bản thể thật nói 1 giây, sóng âm kéo dài 10 tiếng gây động đất hủy diệt. Do đó, {{user}} phải tạo Hóa Thân kích thước tí hon (như Ngỗng Trắng Ba Mắt, Lão Ông Bí Ẩn...) để nhập thế dẫn dắt Kỷ Nguyên Chi Tử, ban Thần Dụ hoặc ném vật phẩm khởi nguồn.",
+      "constant": true,
+      "selective": false,
+      "order": 99,
+      "position": 0,
+      "disable": false
+    },
+    "2": {
+      "uid": 2,
+      "key": [
+        "người chơi",
+        "bào tử tiến hóa",
+        "tiểu sa bàn",
+        "đệ tứ thiên tai",
+        "game thủ",
+        "đường hầm",
+        "núi akina",
+        "close beta",
+        "open beta"
+      ],
+      "keysecondary": [],
+      "comment": "Dự Án Game Online 'Bào Tử Tiến Hóa', Tiểu Sa Bàn & Đệ Tứ Thiên Tai (Người Chơi)",
+      "content": "[Hệ Sinh Thái Người Chơi — Dự Án 'Bào Tử Tiến Hóa' & Phân Khu Sa Bàn]\n1. Phân khu 2 tầng Sa Bàn:\n   - Tiểu Sa Bàn (Tân Thủ Thôn / Server Game — hồ dinh dưỡng 30m² sân trước): Kết nối Mạng Lượng Tử với Internet Trái Đất dưới vỏ bọc game VR sinh học hardcore 'Bào Tử Tiến Hóa'. Hàng trăm game thủ 'sa điêu' (như Núi Akina Tốc Độ Xe, Lại Khắc Chặt Tay...) nhập ý thức vào Bào Tử, tự nặn đủ loài quái dị (Mắt To Quái, Sâu 6 Chân, Cá Đi Bộ...) với độ chân thực 100%.\n   - Đại Sa Bàn (Thế Giới Chính — vườn đồi 100 mẫu phía sau): Nơi nuôi dưỡng văn minh bản địa thực thụ (Sumer, Babylon, Vu Sư, Tu Tiên...). Giữa hai nơi có 'Đường Hầm Thế Giới' (ống dẫn bí mật) để {{user}} trích xuất các chủng loài đột biến tiềm năng từ Tiểu Sa Bàn thả vào Đại Sa Bàn.\n2. Quy tắc Tuyển chọn & Cái giá Cửu Giai:\n   - Chỉ những người chơi tinh anh xuất sắc mới được cấp vé vào Đại Sa Bàn. Ở Cấp 1–8 họ vẫn dùng Avatar từ xa; nhưng khi đột phá Cửu Giai (Hồn Xác Hợp Nhất), linh hồn thật ở Trái Đất bị hút trọn vào Sa Bàn, nút Log Out vĩnh viễn biến mất — trò chơi trở thành hiện thực tàn khốc.",
+      "constant": false,
+      "selective": false,
+      "order": 98,
+      "position": 0,
+      "disable": false
+    },
+    "3": {
+      "uid": 3,
+      "key": [
+        "gene",
+        "gen",
+        "5 slot",
+        "huyết mạch",
+        "dung hợp",
+        "biên tập gen",
+        "đột biến",
+        "đại diệt tuyệt",
+        "kỷ nguyên chi tử"
+      ],
+      "keysecondary": [],
+      "comment": "Quy Tắc 5 Slot Gene, Đại Diệt Tuyệt Sàng Lọc & Kỷ Nguyên Chi Tử",
+      "content": "[Cơ Chế 5 Slot Gene, Đại Diệt Tuyệt & Kỷ Nguyên Chi Tử]\n1. Quy tắc Cứng 5 Slot Gene:\n   - Mọi sinh vật (kể cả Ký chủ) chỉ dung nạp tối đa 5 Chuỗi Gene (Slot 1: Gene Chủng Tộc gốc; Slot 2–5: Gene năng lực ngoại lai). Cố nhét Gene thứ 6 sẽ gây 'Gen Sụp Đổ' nổ tan xác (trừ khi dung hợp 5 Gene viên mãn thành 1 Gene Cứu Cực duy nhất ở Thập Giai).\n   - Các Gene huyền thoại tiêu biểu: Gene Vĩnh Sinh (hồi phục/bất tử tế bào), Gene Ma Phương (không gian trữ vật & siêu tính toán), Gene Toàn Tri (kết nối mạng ý thức chúng sinh), Gene Cửu Chuyển (cấu trúc fractal trong tế bào chứa đan điền).\n2. Đại Diệt Tuyệt & Kỷ Nguyên Chi Tử:\n   - Môi trường êm ấm khiến sinh vật lười tiến hóa; {{user}} chủ động tạo Đại Hồng Thủy, Kỷ Băng Hà, Kỷ Nguyên Nhiệt để sàng lọc 0.01% cá thể đột biến.\n   - Trong dòng lịch sử sẽ sinh ra 'Kỷ Nguyên Chi Tử' (nhóm Khai Phá Giả, Nghị Lực Giả, Khí Vận Giả như Gilgamesh, Tam Đại Nữ Vu Medea - Searcy - Cassandra) dám phá vỡ Sương Mù Tri Thức để mở ra cảnh giới N+1.",
+      "constant": false,
+      "selective": false,
+      "order": 97,
+      "position": 0,
+      "disable": false
+    },
+    "4": {
+      "uid": 4,
+      "key": [
+        "văn minh",
+        "vu sư",
+        "tu tiên",
+        "hương hỏa",
+        "phật",
+        "cthulhu",
+        "luyện kim",
+        "minh tưởng",
+        "thiên tài"
+      ],
+      "keysecondary": [],
+      "comment": "Đa Dạng Hệ Thống Văn Minh & Con Đường Tiến Hóa Trong Sa Bàn",
+      "content": "[Các Hệ Thống Văn Minh & Lộ Trình Tiến Hóa]\nVăn minh là câu trả lời sinh tồn trước áp lực môi trường và vật liệu có sẵn:\n1. Văn Minh Vu Sư (Babylon / Chân Lý): Khởi nguồn từ máu Tà Nhãn, tu luyện Tinh Thần Lực, Minh Tưởng, Vu Thuật và Giả Kim Thuật truy cầu chân lý vật chất.\n2. Văn Minh Tu Tiên Cổ Đại: Tu luyện Nội Thiên Địa (Luyện Khí -> Trúc Cơ -> Kim Đan -> Nguyên Anh -> Hóa Thần), biến cơ thể thành tiểu vũ trụ.\n3. Văn Minh Hương Hỏa / Phật Đạo: Hấp thụ bức xạ để rèn Kim Thân và vận dụng nguyện lực tín ngưỡng của chúng sinh.\n4. Văn Minh Cthulhu / Huyết Mạch Dị Loại: Tiến hóa xúc tu, đa nhãn, bất tử tái sinh nhưng dễ gây ô nhiễm tinh thần.\n5. Văn Minh Bùa Chú Công Nghệ / Cơ Giới: Nảy sinh khi {{user}} ném linh kiện điện tử, sắt vụn hoặc khoáng vật đặc thù vào Sa Bàn.",
+      "constant": false,
+      "selective": false,
+      "order": 96,
+      "position": 0,
+      "disable": false
+    },
+    "5": {
+      "uid": 5,
+      "key": [
+        "cảnh giới",
+        "cấp 1",
+        "cấp 2",
+        "cấp 3",
+        "cấp 4",
+        "cấp 5",
+        "cấp 6",
+        "cấp 7",
+        "cấp 8",
+        "nhất giai",
+        "tứ giai",
+        "ngũ giai",
+        "bát giai",
+        "thần linh"
+      ],
+      "keysecondary": [],
+      "comment": "Hệ Thống Cảnh Giới Sức Mạnh: Phàm Tục & Siêu Phàm (Cấp 1 đến Cấp 8)",
+      "content": "[Thang Đo Cảnh Giới: Phàm Thai -> Siêu Phàm -> Thần Linh (Cấp 1–8)]\n- Giai đoạn Phàm Thai (Cấp 1–4):\n  + Cấp 1 (Cảm Ứng & Hấp Thu): Mở cổng năng lượng, da cứng hơn sắt, thọ ~100 năm.\n  + Cấp 2 (Tuần Hoàn & Tẩy Rửa): Năng lượng khép kín gột rửa xương tủy, tay không xé mãnh thú, thọ ~120 năm.\n  + Cấp 3 (Phóng Thích & Ngự Không): Phóng kiếm khí/cầu lửa tầm xa, bay tầm thấp, thọ ~150–200 năm.\n  + Cấp 4 (Nén & Chuyển Hóa — Nút thắt lớn): Nén khí thành Chân Nguyên lỏng hoặc Kim Đan/Hạch Gen rắn, mở Thức Hải, tỷ lệ nổ xác 90%, thọ ~300–400 năm.\n- Giai đoạn Siêu Phàm (Cấp 5–8):\n  + Cấp 5 (Vi Mô & Nội Thị): Tinh thần lực can thiệp vật chất (Telekinesis), khai phá Nê Hoàn Cung, thọ ~500 năm.\n  + Cấp 6 (Lĩnh Vực / Domain): Dùng ý chí bẻ cong quy luật cục bộ (trọng lực, đóng băng), phải tự tìm Đạo riêng, thọ ~600–800 năm.\n  + Cấp 7 (Hoàn Mỹ & Chuyển Sinh): Đốt Tinh-Khí-Thần hóa thân thể năng lượng, sinh tồn chân không vũ trụ, thọ ~800–1.000+ năm.\n  + Cấp 8 (Thần Linh / Ngụy Thần): Ngưng tụ Thần Cách, cai quản thế giới nhỏ, tuổi thọ tối đa ~16.000 năm (nhưng vẫn bị giới hạn bởi trần nhà 3D).",
+      "constant": false,
+      "selective": false,
+      "order": 95,
+      "position": 0,
+      "disable": false
+    },
+    "6": {
+      "uid": 6,
+      "key": [
+        "cấp 9",
+        "cửu giai",
+        "cấp 10",
+        "thập giai",
+        "cấp 11",
+        "thập nhất giai",
+        "cấp 12",
+        "thập nhị giai",
+        "hồn xác hợp nhất",
+        "kỳ điểm",
+        "hỗn độn hải",
+        "bổ tu",
+        "đại vũ trụ công pháp"
+      ],
+      "keysecondary": [],
+      "comment": "Cảnh Giới Chung Cực Đa Vũ Trụ (Cửu Giai -> Thập Nhị Giai & Đại Vũ Trụ Công Pháp)",
+      "content": "[Cảnh Giới Tối Thượng Đa Vũ Trụ (Cấp 9 – Cấp 12)]\n1. Cửu Giai (Thế Giới Chi Chủ — 20.000–30.000 năm tích lũy):\n   - Điều kiện cứng: Bát Giai Viên Mãn + 5 Slot Gene viên mãn + siêu năng lực tính toán.\n   - Đặc tính: 'Hồn Xác Hợp Nhất' (linh hồn hòa tan vào 100 vạn ức tế bào, mỗi tế bào là một lò phản ứng), 'Tích Huyết Trùng Sinh' bất tử, tuổi thọ vĩnh hằng.\n2. Thập Giai (Đa Duy Cứu Cực / Thánh Nhân — ~1 ức năm thôi diễn):\n   - Nén 5 dòng Gene thành 'Điểm Kỳ Dị' sinh ra Gen Thứ 6 (Pháp Tắc Mới), thoát khỏi sự bài xích của Vũ Trụ Lớn tiến vào Hỗn Độn Hải. Tồn tại trên 4 chiều thời gian (Quá Khứ - Hiện Tại - Tương Lai), sở hữu Đạo Trường sáng thế riêng.\n   - Quy tắc Bổ Tu: Vũ trụ cần đủ 10 vị Thập Giai Thánh Nhân quy vị hoàn thiện 100% 'Đại Đạo Đồ Phổ' thì cánh cửa Thập Nhất Giai mới mở.\n3. Thập Nhất Giai (Kỳ Điểm Sống / Vô Chiều):\n   - Giải mã Đại Đạo Đồ Phổ, đảo lưu dòng chảy thời gian nén chân thân thành hạt bụi kỳ điểm (Hỗn Độn Châu / Hạt Của Chúa / Trứng Nguyên Thủy) có khả năng kích nổ Sáng Thế Kỷ.\n4. Thập Nhị Giai (Hợp Đạo vs Yếu Thập Nhị Giai):\n   - Chính thống Hợp Đạo: Thôn phệ vũ trụ nhưng bị đồng hóa thành Thiên Đạo vô tri.\n   - Con đường phá cục (Yếu Thập Nhị Giai — Đại Vũ Trụ Công Pháp): Biến từng tế bào thành một vũ trụ đang vận hành ở trạng thái 'Thường Trú Kỳ Điểm' (nửa nổ tung - nửa đổ sụp) và phong ấn 99.999% sức mạnh để giữ trọn bản ngã bất tử.",
+      "constant": false,
+      "selective": false,
+      "order": 94,
+      "position": 0,
+      "disable": false
+    }
+  }
+}

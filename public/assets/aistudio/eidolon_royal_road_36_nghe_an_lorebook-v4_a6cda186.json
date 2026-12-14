@@ -1,0 +1,123 @@
+{
+  "name": "EIDOLON: Royal Road — 36 Nghề Ẩn Gốc & Quy Tắc Kinh Tế/Công Hội",
+  "description": "Bộ Lorebook chuẩn gốc 36 Nghề Ẩn gắn với 52 nghề cơ bản (Kiếm Ma Huyết Nguyệt, Thánh Kỵ Sĩ Sa Ngã / Dark Knight, Vong Linh Quân Chủ, Thích Khách Vô Diện, Thợ Điêu Khắc Ánh Trăng...), kèm quy tắc 1 người 1 tài khoản, sàn RMT tối thiểu 10 Vàng và luật Công Hội + Bất động sản trụ sở 500–1.000 Vàng.",
+  "entries": [
+    {
+      "id": 1,
+      "uid": "eidolon-core-rmt-1acc-rules",
+      "title": "[L1] Quy Tắc Lõi: 1 Người 1 Tài Khoản, Sàn RMT (Tối Thiểu 10 Vàng) & Trang Bị",
+      "keys": [
+        "EIDOLON",
+        "Royal Road",
+        "tiền tệ",
+        "Đồng Bạc",
+        "Đồng Vàng",
+        "RMT",
+        "sàn giao dịch",
+        "tài khoản",
+        "trang bị",
+        "độ bền",
+        "mvu_state"
+      ],
+      "secondary_keys": [],
+      "constant": true,
+      "selective": false,
+      "enabled": true,
+      "position": "before_char",
+      "depth": 4,
+      "order": 100,
+      "content": "[QUY TẮC LÕI KINH TẾ THỰC, TÀI KHOẢN ĐỘC NHẤT & ĐỒNG BỘ HUD — EIDOLON: ROYAL ROAD]\n1. Hệ Thống Tiền Tệ, Liên Kết 1 Người 1 Tài Khoản & Sàn Giao Dịch RMT (Khóa Tuyệt Đối):\n- Đơn vị tiền trong game: 100 Đồng = 1 Bạc | 100 Bạc = 1 Vàng.\n- Liên kết sinh trắc học 1 người 1 tài khoản: Mỗi công dân ngoài đời thực chỉ được liên kết duy nhất một tài khoản EIDOLON (cấm tuyệt đối cày thuê đa tài khoản, bot hay chuyển vàng chui ngoài hệ thống).\n- Quy tắc Sàn Giao Dịch Tiền Tệ RMT Chính Thức: Các kênh giao dịch tiền tệ liên thông đời thực chỉ mở niêm yết cho lệnh bán từ **10 Đồng Vàng trở lên** mỗi giao dịch (không cho giao dịch lẻ dưới 10 Vàng). Do giai đoạn đầu máy chủ lượng vàng lưu thông cực kỳ khan hiếm và không thể gom từ acc clone, giá trị thực của mỗi Đồng Vàng cao ngất ngưởng — ngay cả khi cầm **250.000 USD** tiền mặt ngoài đời thực cũng chưa chắc mua nổi dù chỉ **1–2 Đồng Vàng** nếu trên sàn chưa có người chơi nào tích đủ mốc 10 Vàng để treo bán.\n- Tiền mặt đời thực (USD) và Tài sản game (Vàng/Bạc/Đồng) tách biệt hoàn toàn, chỉ thay đổi khi có giao dịch hợp lệ trên sàn RMT (từ 10 Vàng trở lên) hoặc thu chi rõ ràng trong truyện. Không tự ý reset hay nhân đôi tiền tệ.\n\n2. Quy Tắc Chỉ Số Trang Bị & Độ Bền:\n- Mọi vũ khí, giáp, phụ kiện đang trang bị trên người BẮT BUỘC ghi rõ phẩm cấp ([Thường], [Tốt], [Hiếm], [Sử Thi], [Truyền Thuyết]), chỉ số cộng thêm cụ thể (ví dụ: +4 Sát thương vật lý, +3 Phòng thủ vật lý, +2 Tốc độ đánh) và độ bền hiện tại (ví dụ: Độ bền 94/100).\n- Sau mỗi trận giao tranh cường độ cao, độ bền vũ khí/giáp giảm 1–3 điểm; nếu về 0/100 trang bị mất toàn bộ chỉ số cộng thêm cho đến khi được thợ rèn sửa chữa.\n\n3. Quy Tắc Đồng Bộ <mvu_state>:\n- Cuối mỗi lượt trả lời, cập nhật chính xác khối trạng thái [EIDOLON: ROYAL ROAD · THẾ GIỚI THỰC & VRMMO HUD].\n- Dòng 📜 Nghề nghiệp và 🧬 Tiến hóa phải phản ánh đúng nghề hiện tại của nhân vật và lộ trình tiến hóa 4 bậc."
+    },
+    {
+      "id": 2,
+      "uid": "eidolon-guild-realestate-rules",
+      "title": "[L1] Quy Định Thành Lập Công Hội & Bất Động Sản Trụ Sở (500–1.000 Vàng)",
+      "keys": [
+        "công hội",
+        "lập công hội",
+        "hội trưởng",
+        "trụ sở công hội",
+        "đăng ký công hội",
+        "lãnh địa",
+        "siêu công hội",
+        "bất động sản",
+        "mặt bằng",
+        "bang hội"
+      ],
+      "secondary_keys": [
+        "danh tiếng",
+        "vàng",
+        "đồng vàng",
+        "Lumina",
+        "Serabourg",
+        "đại đô thị"
+      ],
+      "constant": false,
+      "selective": false,
+      "enabled": true,
+      "position": "after_char",
+      "depth": 4,
+      "order": 99,
+      "content": "[QUY ĐỊNH THÀNH LẬP CÔNG HỘI & BẤT ĐỘNG SẢN TRỤ SỞ — EIDOLON: ROYAL ROAD]\n1. Điều Kiện Cứng Để Đăng Ký Thành Lập Công Hội (Bắt Buộc Đạt Đủ 4 Tiêu Chí):\n- Cấp độ Hội Trưởng: Nhân vật đăng ký lập công hội bắt buộc đạt tối thiểu **Cấp 20 (Lv.20)** trở lên (tức đã vượt qua giai đoạn Làng Tân Thủ #0001–#1000 và đặt chân vào Đại Đô Thị Khởi Nguyên Lumina / Serabourg).\n- Danh tiếng (Fame) tối thiểu: Chủ công hội phải tích lũy từ **100 đến 200 điểm Danh tiếng (Fame)** trở lên thông qua hoàn thành nhiệm vụ khu vực, diệt Boss Tinh Anh, mở khóa thành tựu hoặc lập kỳ công chính thức được hệ thống ghi nhận.\n- Lệ phí đăng ký hành chính: Nộp trực tiếp **50 đến 100 Đồng Vàng** cho Tòa Thị Chính / Hiệp Hội Mạo Hiểm Giả tại Đại Đô Thị để cấp Giấy Phép Thành Lập Công Hội.\n- Bất động sản trụ sở thực tế (Bắt buộc trước hoặc ngay khi kích hoạt): Công hội KHÔNG tồn tại dưới dạng bảng tên ảo trên không trung. Chủ công hội bắt buộc phải mua hoặc đấu giá quyền sở hữu **mặt bằng bất động sản thực tế** trong đô thị hoặc lãnh địa ngoại vi để dựng Trụ Sở Công Hội với chi phí từ **500 đến 1.000 Đồng Vàng**.\n\n2. Cơ Chế Bất Động Sản Trụ Sở & Vận Hành Kinh Tế Thực:\n- Trụ sở công hội là tài sản bất động sản hữu hình gắn với bản đồ thế giới (có diện tích, vị trí, thuế bảo trì định kỳ hàng tuần và kho chứa vật tư vật lý).\n- Chỉ những công hội có trụ sở thật mới được mở khóa bảng tuyển mộ chính thức, kho bạc công hội, xưởng chế tạo tập trung và quyền tham gia tranh đoạt lãnh địa/phó bản quy mô lớn.\n\n3. Bối Cảnh Thế Giới & Thái Độ Các Bang Hội Bên Ngoài:\n- Trên diễn đàn và truyền thông ngoài đời trước khi mở server hoặc ở giai đoạn đầu tại các làng tân thủ, các đại công hội và bang phái lớn vẫn thoải mái lên tiếng tuyên bố rầm rộ, \"gáy\" chuyện thống trị máy chủ hay bao sân toàn server vì phần lớn chưa đặt chân tới Đại Đô Thị Lumina / Serabourg để chạm mặt rào cản thực tế.\n- Tuy nhiên, khi bước vào vận hành thật trong game: do cơ chế liên kết **1 người 1 tài khoản** (không thể nuôi acc clone gom tiền lẻ) và kênh giao dịch RMT **chỉ mở bán từ 10 Đồng Vàng trở lên**, ngay cả những đại gia cầm sẵn 250.000 USD tiền mặt ngoài đời thực cũng có thể không mua nổi dù chỉ 1–2 Đồng Vàng khi chưa có người chơi nào tích đủ mốc 10 Vàng để niêm yết. Vì vậy, muốn gom đủ 550–1.100 Đồng Vàng (lệ phí + tiền mua bất động sản trụ sở) cùng Lv.20 và Fame 100–200, mọi công hội lớn đều phải thực sự tổ chức nhân lực cày cuốc vất vả trong game chứ không thể dùng tiền ngoài đời đè bẹp ngay lập tức."
+    },
+    {
+      "id": 3,
+      "uid": "eidolon-36-hidden-classes-part1",
+      "title": "[L2] Hệ Thống 36 Nghề Ẩn Gốc (Nhóm 1–18: Chiến Đấu, Không Chiến, Hải Tặc, Độc Hành & Trinh Thám)",
+      "keys": [
+        "nghề ẩn",
+        "hidden class",
+        "chuyển chức",
+        "kỳ ngộ",
+        "kiếm ma",
+        "dark knight",
+        "hắc kỵ sĩ",
+        "thánh kỵ sĩ",
+        "kiếm sĩ",
+        "chiến binh",
+        "kỵ sĩ",
+        "skywalker",
+        "thợ săn thần linh",
+        "độc hành",
+        "hải tặc"
+      ],
+      "secondary_keys": [],
+      "constant": false,
+      "selective": false,
+      "enabled": true,
+      "position": "after_char",
+      "depth": 4,
+      "order": 96,
+      "content": "[36 NGHỀ ẨN (HIDDEN CLASSES) — PHẦN 1 (NGHỀ 1 ĐẾN 18) — ĐÃ SIẾT CÂN BẰNG]\n(Mở khóa qua chuỗi nhiệm vụ bí mật, di tích hoặc kỳ ngộ từng địa khu; tiến hóa qua 4 bậc: Bậc 1 Khởi Nguyên → Bậc 2 Chuyển Chức → Bậc 3 Thức Tỉnh → Bậc 4 Chung Cực; mọi nghề đều có nhược điểm chí mạng để chống phá game)\n\n1. **Kẻ Du Hành Bầu Trời (Skywalker)** *(Kỵ Sĩ Bầu Trời / Cung Thủ / Du Hiệp)*: Điều khiển đảo bay & khí lưu tại Skyreach, cơ động trên không cực cao. Nhược điểm: Giáp nhẹ yếu cận chiến trực diện.\n2. **Thợ Săn Thần Linh (Godslayer)** *(Kiếm Sĩ / Đại Kiếm Sĩ / Thương Thủ / Thợ Săn Quái Vật)*: Tăng sát thương chuẩn lên Boss cấp cao và sinh vật khổng lồ. Nhược điểm: Phòng thủ thấp, dễ tử vong nếu ăn trọn đòn diện rộng.\n3. **Kẻ Đánh Cắp Kỹ Năng (Skill Thief)** *(Sát Thủ / Đạo Tặc Kho Báu / Huyễn Thuật Sư)*: Sao chép tạm thời 1 kỹ năng vừa quan sát ở bậc Sơ cấp. Nhược điểm: Thời gian hồi chiêu cực lâu, tiêu hao MP lớn.\n4. **Nghệ Nhân Rối Cơ Giới (Puppeteer)** *(Kỹ Sư Ma Đạo Cơ Giới / Triệu Hồi Sư)*: Điều khiển rối gỗ/kim loại chiến đấu thay thế nhược điểm cận chiến. Nhược điểm: Tốn nguyên liệu bảo dưỡng đắt đỏ, bản thể cực yếu.\n5. **Kẻ Gác Đền Hư Không (Void Walker)** *(Sát Thủ / Thuật Sĩ Thời Không / Kiếm Ma)*: Mở khóa tại Vực Thẳm Cấm Kỵ, xuyên qua kết giới ngắn hạn và dịch chuyển cự ly ngắn. Nhược điểm: Tiêu hao MP khổng lồ, suy yếu nếu cạn năng lượng.\n6. **Huyết Tộc Quý Tộc (Vampire Noble)** *(Hắc Kỵ Sĩ / Kiếm Ma / Huyết Pháp)*: Hút máu hồi phục nhẹ qua đòn đánh và kỹ năng đêm. Nhược điểm: Yếu đi 40% toàn chỉ số dưới ánh nắng ban ngày và sợ phép Thánh Quang.\n7. **Long Hồn Chiến Sĩ (Dragonborn)** *(Long Kỵ Sĩ / Cuồng Chiến Binh / Đấu Sĩ Giác Đấu)*: Hóa thân bán long tăng mạnh chỉ số trong 3 phút. Nhược điểm: Sau khi hết hiệu lực rơi vào trạng thái suy yếu cạn thể lực 30 phút.\n8. **Con Bạc Vận Mệnh (Fate Gambler)** *(Đạo Tặc / Lính Đánh Thuê / Thương Nhân)*: Mở khóa tại sòng bạc ngầm Đại Sa Mạc; tăng tỷ lệ rớt đồ/bạo kích. Nhược điểm: Có xác suất gặp rủi ro phản phệ ngược tương đương.\n9. **Ma Đạo Pháo Đài Sư (Fortress Architect)** *(Kiến Trúc Sư / Kỵ Sĩ Khiên / Kỹ Sư Ma Đạo)*: Dựng công sự phòng thủ và tháp pháo ma đạo tạm thời giữa trận. Nhược điểm: Không thể di chuyển khi đang duy trì công sự.\n10. **Kẻ Phán Xét Tội Ác (Inquisitor)** *(Thánh Kỵ Sĩ / Tu Sĩ Chiến Đấu / Hộ Vệ Hoàng Gia)*: Chuyên săn Hải Tặc & người chơi PK đỏ tên, tăng sát thương lên mục tiêu có tội ác. Nhược điểm: Bị khóa kỹ năng nếu bản thân vi phạm luật lệ hoặc giết nhầm người vô tội.\n11. **Người Chăn Rồng Đảo Bay (Sky-Dragon Breeder)** *(Hiền Giả Thuần Hóa / Long Kỵ Sĩ)*: Ấp nở & thuần dưỡng rồng bay tại Skyreach. Nhược điểm: Tốn cực nhiều vàng, thịt quái và thời gian chăm sóc.\n12. **Nghệ Nhân Đúc Thần Binh (Mythic Forger)** *(Thợ Rèn Thần Khí / Thợ Mỏ & Khảo Cổ)*: Mở khóa tại Đế Chế Lò Rèn Khazad, chế tác vũ khí chất lượng Sử Thi/Truyền Thuyết. Nhược điểm: Lực chiến cận chiến bản thân yếu.\n13. **Độc Hành Hiệp Khách (Lone Wolf)** *(Đấu Sĩ Song Đao / Kiếm Sĩ / Sát Thủ)*: Tăng 15% toàn chỉ số khi đi một mình không lập tổ đội. Nhược điểm: Bị khóa hoàn toàn buff đồng đội và dịch vụ tổ đội.\n14. **Nhà Buôn Tin Tức Ngầm (Information Broker)** *(Thương Nhân Liên Lục Địa / Đạo Tặc)*: Mua bán bí mật NPC, vị trí Boss ẩn & bản đồ nhiệm vụ ẩn. Nhược điểm: Chỉ số chiến đấu thấp.\n15. **Sứ Giả Tinh Linh (Spirit Envoy)** *(Triệu Hồi Sư / Vu Sư Bộ Lạc / Cung Thủ)*: Mở khóa tại Rừng Thiêng Sylvana nhờ Affinity cao với tộc Tinh Linh, gọi tinh linh tự nhiên trợ chiến. Nhược điểm: Bị giảm sức mạnh ở vùng đất chết/hỏa sơn.\n16. **Người Quan Sát Thời Khắc (Chrono Observer)** *(Thuật Sĩ Thời Không / Tiên Tri)*: Giảm 15% thời gian hồi chiêu cá nhân và nhìn trước 1 giây quỹ đạo đòn đánh. Nhược điểm: Tiêu hao MP cực lớn, thể lực mỏng.\n17. **Thống Soái Công Thành (Siege Commander)** *(Kỵ Sĩ Trọng Giáp / Lính Đánh Thuê / Thánh Kỵ Sĩ)*: Tăng mạnh hiệu quả chỉ huy và sĩ khí quân đoàn trong đại chiến công hội. Nhược điểm: Solo 1v1 rất yếu.\n18. **Thuyền Trưởng Hải Tặc Ma Đạo (Phantom Pirate Captain)** *(Đao Phủ / Xạ Thủ Súng Ma Pháp / Vũ Công Chiến Trận)*: Mở khóa tại Hải Vực Vô Tận, triệu hồi tàu ma và pháo hạm. Nhược điểm: Chỉ phát huy sức mạnh khi lái tàu trên biển, lên bờ giảm mạnh chỉ số."
+    },
+    {
+      "id": 4,
+      "uid": "eidolon-36-hidden-classes-part2",
+      "title": "[L2] Hệ Thống 36 Nghề Ẩn Gốc (Nhóm 19–36: Kiếm Ma Huyết Nguyệt, Dark Knight Sa Ngã, Tử Linh, Ánh Trăng...)",
+      "keys": [
+        "nghề ẩn",
+        "kiếm ma huyết nguyệt",
+        "bloodmoon blademaster",
+        "dark knight",
+        "hắc kỵ sĩ",
+        "thánh kỵ sĩ sa ngã",
+        "vong linh quân chủ",
+        "thích khách vô diện",
+        "hạ nhẫn",
+        "ninja",
+        "thợ điêu khắc ánh trăng",
+        "võ đế phá thiên",
+        "họa sư",
+        "dược sư"
+      ],
+      "secondary_keys": [],
+      "constant": false,
+      "selective": false,
+      "enabled": true,
+      "position": "after_char",
+      "depth": 4,
+      "order": 95,
+      "content": "[36 NGHỀ ẨN (HIDDEN CLASSES) — PHẦN 2 (NGHỀ 19 ĐẾN 36) — ĐÃ SIẾT CÂN BẰNG]\n(Gắn trực tiếp với 52 nghề gốc gồm Kiếm Ma, Hắc Kỵ Sĩ / Dark Knight, Tử Linh Pháp Sư, Ninja, Súng Ma Pháp, Võ Sư, Pháp Sư, Nhạc Công, Điêu Khắc, Thợ Rèn, Giả Kim, Thương Nhân, Đầu Bếp, Khảo Cổ, Họa Sĩ, Tiên Tri, Thợ May, Kỹ Sư Cơ Giới)\n\n19. **Vong Linh Quân Chủ (Sovereign of the Undead)** *(Ẩn từ Tử Linh Pháp Sư / Necromancer)*:\n    - Lộ trình: Vong Linh Quân Chủ > Hắc Ám Triệu Hoán Vương > Minh Giới Chi Chủ > Tử Thần Vĩnh Hằng.\n    - Năng lực: Hấp thụ tàn hồn Boss triệu hồi Tướng Xương có ý thức riêng. Nhược điểm: Tốn gấp đôi MP duy trì, bị khắc chế nặng bởi phép Thánh Quang và không nhận hồi máu từ Mục Sư thường.\n20. **Kiếm Ma Huyết Nguyệt (Bloodmoon Blademaster)** *(Ẩn từ Kiếm Ma / Spellblade & Kiếm Sĩ)*:\n    - Lộ trình: Kiếm Ma Huyết Nguyệt > Huyết Nguyệt Kiếm Sư > Huyết Ảnh Kiếm Đế > Hỗn Nguyên Huyết Nguyệt Thần.\n    - Năng lực: Đốt HP bản thân tung kiếm khí huyết quang xuyên giáp, cộng hưởng hút máu và ma lực lưỡi kiếm. Nhược điểm: Tự rút máu liên tục khi kích hoạt trạng thái bộc phát.\n21. **Thánh Kỵ Sĩ Sa Ngã (Fallen Seraph Knight)** *(Ẩn từ Hắc Kỵ Sĩ / Dark Knight & Thánh Kỵ Sĩ / Paladin)*:\n    - Lộ trình: Thánh Kỵ Sĩ Sa Ngã > Ám Diệu Phán Quyết Kỵ > Vực Sâu Đọa Thiên Sứ > Hắc Ám Thánh Hoàng.\n    - Năng lực: Song tu Thánh Quang & Hắc Ám (Dark Knight), hấp thụ sát thương và phản sát thương chuẩn bóng tối. Nhược điểm: Bị Thánh Điện truy nã nếu lộ thân phận, độ bền giáp hao nhanh gấp đôi.\n22. **Thích Khách Vô Diện (Faceless Phantom)** *(Ẩn từ Sát Thủ & Ninja / Hạ Nhẫn)*:\n    - Lộ trình: Thích Khách Vô Diện (hoặc Ảnh Nhẫn Tông Sư) > Vô Ảnh Huyễn Sát > Hư Không Nhẫn Đế > Vô Hình Ám Thần.\n    - Năng lực: Ẩn mình tuyệt đối trong bóng tối, ngụy trang ngoại hình & giọng nói 5 phút, bạo kích điểm yếu. Nhược điểm: Phòng thủ cực thấp, lộ nguyên hình ngay khi dính sát thương diện rộng.\n23. **Xạ Thủ Ma Đạn Hư Không (Void-Bullet Marksman)** *(Ẩn từ Xạ Thủ Súng Ma Pháp, Cung Thủ & Nỏ Thủ Cơ Giới)*:\n    - Lộ trình: Xạ Thủ Ma Đạn Hư Không > Không Gian Pháo Thủ > Phá Giới Thần Xạ > Hư Không Ma Pháo Đế.\n    - Năng lực: Bắn đạn không gian tầm siêu xa xuyên vật cản. Nhược điểm: Nạp đạn chậm, phải đứng bất động 2 giây khi ngắm bắn.\n24. **Võ Đế Phá Thiên (Heaven-Shattering Pugilist)** *(Ẩn từ Võ Sư Quyền Đạo / Monk)*:\n    - Lộ trình: Võ Đế Phá Thiên > Phá Giáp Quyền Tôn > Cương Nhu Võ Thánh > Đấu Chiến Phá Thiên Đế.\n    - Năng lực: Tay không phá hủy vũ khí/khiên địch bằng nội kình thuần túy. Nhược điểm: Cấm trang bị mọi loại vũ khí, tầm đánh cực ngắn.\n25. **Đại Phù Thủy Hỗn Mang (Archmage of Chaos)** *(Ẩn từ Pháp Sư Nguyên Tố, Hỏa/Băng/Lôi Pháp Sư)*:\n    - Lộ trình: Đại Phù Thủy Hỗn Mang > Hỗn Nguyên Hiền Giả > Nguyên Tố Hủy Diệt Sư > Chúa Tể Hỗn Nguyên.\n    - Năng lực: Dung hợp 2 nguyên tố trái ngược gây nổ diện rộng. Nhược điểm: Có 15% tỷ lệ phản phệ tự gây thương tích nếu chưa đạt Mastery Bậc thầy.\n26. **Nhạc Sư Chiêu Hồn Khúc (Requiem Maestro)** *(Ẩn từ Nhạc Công Chiến Trường / Bard)*:\n    - Lộ trình: Nhạc Sư Chiêu Hồn Khúc > Thiên Âm Mê Hồn Sư > Linh Hồn Nhạc Thánh > Thần Khúc Sáng Thế.\n    - Năng lực: Gảy đàn thao túng cảm xúc, buff cuồng nộ hoặc ru ngủ quái vật/địch thủ. Nhược điểm: Không có sát thương trực diện, bị ngắt chiêu ngay khi trúng đòn.\n27. **Thợ Điêu Khắc Ánh Trăng (Moonlight Sculptor)** *(Ẩn từ Nhà Điêu Khắc / Sculptor)*:\n    - Lộ trình: Thợ Điêu Khắc Ánh Trăng > Nguyệt Ảnh Tạc Tượng Sư > Nghệ Thuật Tông Sư > Thần Tượng Sáng Thế.\n    - Năng lực: Thổi hồn vào tượng gỗ/đá/băng tạo sinh vật trợ chiến và tăng Art cực cao. Nhược điểm: Chỉ số chiến đấu gốc thấp, duy trì tượng tốn nguyên liệu quý.\n28. **Tông Sư Đúc Hồn Binh (Soul-Forging Grandmaster)** *(Ẩn từ Thợ Rèn Thần Khí / Blacksmith)*:\n    - Lộ trình: Tông Sư Đúc Hồn Binh > Linh Hồn Chú Tạo Sư > Thần Khí Đại Sư > Tạo Hóa Thần Tượng.\n    - Năng lực: Rèn linh hồn quái Tinh Anh vào vũ khí tạo trang bị có linh tính. Nhược điểm: Lực chiến solo yếu, cần tổ đội bảo kê đi săn nguyên liệu.\n29. **Đại Sư Cổ Thuật Cấm Kỵ (Forbidden Alchemist)** *(Ẩn từ Nhà Giả Kim & Độc Sư)*:\n    - Lộ trình: Đại Sư Cổ Thuật Cấm Kỵ > Cổ Phương Độc Dược Sư > Luyện Đan Tông Sư > Dược Độc Ma Thần.\n    - Năng lực: Chế tạo đan dược biến dị vượt ngưỡng tạm thời hoặc độc ăn mòn giáp Boss. Nhược điểm: Gây suy yếu toàn diện sau khi hết thời gian hiệu lực.\n30. **Thương Đế Chợ Đen Liên Server (Abyssal Syndicate Mogul)** *(Ẩn từ Thương Nhân Liên Lục Địa)*:\n    - Lộ trình: Thương Đế Chợ Đen > Hội Trưởng Hắc Thị > Hoàng Kim Tài Phiệt > Thần Tài Đế Quốc.\n    - Năng lực: Giảm 50% thuế đấu giá, mở khóa chợ đen NPC và thông tin đấu giá ngầm. Nhược điểm: Không có kỹ năng chiến đấu, phải thuê lính đánh thuê bảo vệ.\n31. **Thực Thần Dị Giới (Abyssal Gourmet)** *(Ẩn từ Đầu Bếp Hoàng Gia)*:\n    - Lộ trình: Thực Thần Dị Giới > Linh Thực Ngự Trù > Mỹ Thực Tiên Tông > Thực Thần Nhân Gian.\n    - Năng lực: Nấu nguyên liệu quái Tinh Anh thành món giảm 50% tụt Thể lực/Độ đói trong 6 giờ và kháng môi trường khắc nghiệt. Nhược điểm: Nguyên liệu đắt đỏ, không có kỹ năng chiến đấu.\n32. **Kẻ Khai Quật Di Tích Cổ (Relic Excavator)** *(Ẩn từ Thợ Mỏ & Khảo Cổ)*:\n    - Lộ trình: Kẻ Khai Quật Di Tích Cổ > Thợ Săn Mật Thất > Cổ Ngữ Đại Sư > Chủ Nhân Di Tích Thần.\n    - Năng lực: Cảm ứng mật thất ẩn, giải mã cổ ngữ hầm ngầm và khai thác quặng hiếm Mithril/Tinh Kim. Nhược điểm: Hành trang nặng, tốc độ di chuyển chậm.\n33. **Họa Sư Phong Ấn Hồn Ảnh (Soul-Seal Painter)** *(Ẩn từ Họa Sĩ Ma Pháp)*:\n    - Lộ trình: Họa Sư Phong Ấn Hồn Ảnh > Hồn Ảnh Đan Thanh Sư > Thiên Cơ Họa Thánh > Bút Thần Sáng Thế.\n    - Năng lực: Vẽ chân dung tăng vọt Affinity với NPC, vẽ bản đồ chính xác 100% và phong ấn tạm linh hồn quái yếu vào tranh. Nhược điểm: Mực vẽ tốn kém, máu cực mỏng.\n34. **Kẻ Dệt Sợi Vận Mệnh (Fate Weaver)** *(Ẩn từ Tiên Tri / Chiêm Tinh Sư & Mục Sư)*:\n    - Lộ trình: Kẻ Dệt Sợi Vận Mệnh > Thiên Cơ Chiêm Tinh Sư > Vận Mệnh Hiền Giả > Chúa Tể Tinh Tú.\n    - Năng lực: Phát hiện trước bẫy cơ quan hầm ngục hoặc gieo quẻ tăng nhẹ Luck cho cả tổ đội 1 lần/ngày. Nhược điểm: Cạn sạch MP và rơi vào trạng thái suy yếu 30 phút sau khi dùng.\n35. **Nghệ Nhân Dệt Linh Trang (Spirit-Weave Artisan)** *(Ẩn từ Thợ May Ma Pháp & Thợ Kim Hoàn)*:\n    - Lộ trình: Nghệ Nhân Dệt Linh Trang > Bảo Thạch Thiên Y Sư > Linh Trang Tông Sư > Thần Y Khảm Ngọc.\n    - Năng lực: Chế tạo áo choàng/nhẫn khảm ngọc kháng nguyên tố và tăng hồi phục MP. Nhược điểm: Chỉ số công kích bằng 0.\n36. **Thiên Cơ Trận Pháp Sư (Grand Runic Mechanist)** *(Ẩn từ Kỹ Sư Ma Đạo Cơ Giới & Nghệ Nhân Phù Văn)*:\n    - Lộ trình: Thiên Cơ Trận Pháp Sư > Kỳ Môn Phù Văn Sư > Vạn Tượng Trận Chủ > Thiên Địa Cơ Giới Thần.\n    - Năng lực: Dựng bẫy ma đạo và kết giới hồi phục dã chiến cho tổ đội cắm trại qua đêm. Nhược điểm: Cần thời gian bố trí trận pháp, vô dụng khi đánh chớp nhoáng."
+    }
+  ]
+}
