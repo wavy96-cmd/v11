@@ -61,6 +61,7 @@ import { StoryBeatImageCard } from './StoryBeatImageCard';
 import {
   FateUiRenderer,
   hasFateUiMarkup,
+  isMachineMetadataInnerText,
   splitStoryIntoFateUiSegments,
   stripLkStampAndMemoTags,
   stripTechnicalAiTags,
@@ -82,13 +83,18 @@ const INNER_THOUGHT_HEADER_RE =
 const PARALLEL_WORLD_HEADER_RE =
   /^\s*(?:#{1,6}\s*)?(?:[*_~`>\s]*)(?:[\p{Extended_Pictographic}\uFE0F\s]*)?(?:(?:\*{1,2})?\[\s*(?:Thế\s*giới\s*song\s*song|Sổ\s*tuyến\s*ẩn)(?:\s*[^\]]{0,36})?\s*\](?:\*{1,2})?|(?:\*{1,2}|#{1,4}\s*)\s*(?:Thế\s*giới\s*song\s*song|Sổ\s*tuyến\s*ẩn)(?:\*{1,2})?)\s*[:：\-–—]?\s*(.*)$/iu;
 const HUD_OR_BLOCK_BOUNDARY_RE =
-  /^\s*(?:[-*_]{3,}\s*$|═{3,}|─{3,}|━{3,}|(?:🎮|⚽|📊|🏢|📋|🧭|🗓️|⛰️|✍️?|🌐|🌌|🔮|🧬|💼)\s*\[|\[\s*(?:EIDOLON|KAIRO|EA\s*SPORTS|THÁI\s*SƠ|KHỞI\s*ĐIỂM|REAL\s*WORLD|HOÀNG\s*THIÊN|MINH\s*KÍNH|TRÙNG\s*SÀO|TYCOON|KHÁC\s*BIỆT|BẢNG\s*TRẠNG\s*THÁI|HUD|Gợi\s*ý|Lựa\s*chọn)\b|<\/?(?:mvu_state|UpdateVariable|JSONPatch|lk_choices|wave_mind|wave_parallel|parallel_world|inner_thought|lk_mind|lk_review|visual_memory|story_image_prompts)\b)/iu;
+  /^\s*(?:[-*_]{3,}\s*$|═{3,}|─{3,}|━{3,}|(?:🎮|⚽|📊|🏢|📋|🧭|🗓️|⛰️|✍️?|🌐|🌌|🔮|🧬|💼)\s*\[|\[\s*(?:EIDOLON|KAIRO|EA\s*SPORTS|THÁI\s*SƠ|KHỞI\s*ĐIỂM|REAL\s*WORLD|HOÀNG\s*THIÊN|MINH\s*KÍNH|TRÙNG\s*SÀO|TYCOON|KHÁC\s*BIỆT|BẢNG\s*TRẠNG\s*THÁI|HUD|Gợi\s*ý|Lựa\s*chọn)\b|<\/?(?:mvu_state|UpdateVariable|JSONPatch|lk_choices|wave_mind|wave_parallel|parallel_world|lk[\s_-]*parallel|lk[\s_-]*status|lk[\s_-]*memo|inner_thought|lk[\s_-]*mind|lk_review|visual_memory|story_image_prompts)\b)/iu;
 const STRICT_NON_DIVIDER_BOUNDARY_RE =
-  /^\s*(?:(?:🎮|⚽|📊|🏢|📋|🧭|🗓️|⛰️|✍️?|🌐|🌌|🔮|🧬|💼)\s*\[|\[\s*(?:EIDOLON|KAIRO|EA\s*SPORTS|THÁI\s*SƠ|KHỞI\s*ĐIỂM|REAL\s*WORLD|HOÀNG\s*THIÊN|MINH\s*KÍNH|TRÙNG\s*SÀO|TYCOON|KHÁC\s*BIỆT|BẢNG\s*TRẠNG\s*THÁI|HUD|Gợi\s*ý|Lựa\s*chọn)\b|<\/?(?:mvu_state|UpdateVariable|JSONPatch|lk_choices|wave_mind|wave_parallel|parallel_world|inner_thought|lk_mind|lk_review|visual_memory|story_image_prompts)\b)/iu;
+  /^\s*(?:(?:🎮|⚽|📊|🏢|📋|🧭|🗓️|⛰️|✍️?|🌐|🌌|🔮|🧬|💼)\s*\[|\[\s*(?:EIDOLON|KAIRO|EA\s*SPORTS|THÁI\s*SƠ|KHỞI\s*ĐIỂM|REAL\s*WORLD|HOÀNG\s*THIÊN|MINH\s*KÍNH|TRÙNG\s*SÀO|TYCOON|KHÁC\s*BIỆT|BẢNG\s*TRẠNG\s*THÁI|HUD|Gợi\s*ý|Lựa\s*chọn)\b|<\/?(?:mvu_state|UpdateVariable|JSONPatch|lk_choices|wave_mind|wave_parallel|parallel_world|lk[\s_-]*parallel|lk[\s_-]*status|lk[\s_-]*memo|inner_thought|lk[\s_-]*mind|lk_review|visual_memory|story_image_prompts)\b)/iu;
 const DIVIDER_ONLY_LINE_RE = /^\s*(?:[-*_]{3,}|═{3,}|─{3,}|━{3,})\s*$/;
 
 function cleanExtractedParallelBody(rawBody: string): string {
-  const sanitizedBody = stripLkStampAndMemoTags(String(rawBody || ''));
+  // Strip paired/self-closing/orphan lk_memo, lk_stamp, lk_parallel, lk_status AND any unclosed trailing <lk_memo...>
+  const withoutUnclosedTailMemo = String(rawBody || '').replace(
+    /(?:<|&lt;|＜)\s*lk[\s_-]*memo\b(?:(?:[^>"']|"[^"]*"|'[^']*')*)(?:>|&gt;|＞)(?![\s\S]*(?:<|&lt;|＜)\s*\/\s*lk[\s_-]*memo\s*(?:>|&gt;|＞))[\s\S]*$/i,
+    '',
+  );
+  const sanitizedBody = stripLkStampAndMemoTags(withoutUnclosedTailMemo);
   const lines = sanitizedBody.split(/\r?\n/);
   const cleaned: string[] = [];
   for (let i = 0; i < lines.length; i += 1) {
@@ -128,10 +134,10 @@ function extractCollapsibleSidePanels(
     return cached;
   }
 
-  // Only extract [Thế giới song song] / <wave_parallel> into the bottom panel.
+  // Only extract [Thế giới song song] / <wave_parallel> / <lk_parallel> into the bottom panel.
   // Keep Tiếng lòng (<wave_mind>, <inner_thought>, [Tiếng lòng]) INLINE right inside proseText!
   if (
-    !/(?:Thế\s*giới\s*song\s*song|Sổ\s*tuyến\s*ẩn|<wave_parallel|<parallel_world)/i.test(
+    !/(?:Thế\s*giới\s*song\s*song|Sổ\s*tuyến\s*ẩn|(?:<|&lt;|＜)\s*\/?\s*(?:wave[\s_-]*parallel|parallel[\s_-]*world|lk[\s_-]*parallel)\b)/i.test(
       rawMainText,
     )
   ) {
@@ -149,11 +155,27 @@ function extractCollapsibleSidePanels(
 
   const parallelParts: string[] = [];
   const protectedHtml = protectRawHtmlAndScriptBlocks(rawMainText);
-  let working = protectedHtml.textWithTokens;
+  let working = protectedHtml.textWithTokens
+    // Normalize escaped / fullwidth / spaced parallel-world XML tags (including <lk_parallel> variants)
+    .replace(
+      /(?:&lt;|＜)\s*(\/?)\s*(wave[\s_-]*parallel|parallel[\s_-]*world|lk[\s_-]*parallel)\b((?:(?!(?:&gt;|＞))[\s\S])*?)(\/?)\s*(?:&gt;|＞)/gi,
+      (_m, closeSlash: string, tagName: string, attrs: string, selfSlash: string) =>
+        `<${closeSlash}${tagName.toLowerCase().replace(/[\s_-]+/g, '_')}${attrs}${selfSlash}>`,
+    )
+    .replace(
+      /<\s*(\/?)\s*(wave[\s_-]*parallel|parallel[\s_-]*world|lk[\s_-]*parallel)\b((?:[^>"']|"[^"]*"|'[^']*')*)(\/?)\s*>/gi,
+      (_m, closeSlash: string, tagName: string, attrs: string, selfSlash: string) =>
+        `<${closeSlash}${tagName.toLowerCase().replace(/[\s_-]+/g, '_')}${attrs}${selfSlash}>`,
+    )
+    // Remove self-closing <lk_parallel .../> / <wave_parallel .../> markers cleanly before body extraction
+    .replace(
+      /<(?:wave_parallel|parallel_world|lk_parallel)\b(?:[^>"']|"[^"]*"|'[^']*')*\/\s*>/gi,
+      '',
+    );
 
-  // 1. Extract explicit XML tags (<wave_parallel>, <parallel_world>) including unclosed streaming tails
+  // 1. Extract explicit XML tags (<wave_parallel>, <parallel_world>, <lk_parallel>) including unclosed streaming tails
   working = working.replace(
-    /<(?:wave_parallel|parallel_world)\b[^>]*>([\s\S]*?)(?:<\/(?:wave_parallel|parallel_world)\s*>|(?=\n\s*(?:(?:🎮|⚽|📊|🏢|📋|🧭|🗓️|⛰️|✍️?|🌐|🌌|🔮|🧬|💼)\s*\[|<\/?(?:mvu_state|UpdateVariable|lk_choices|wave_mind)\b))|$)/gi,
+    /<(?:wave_parallel|parallel_world|lk_parallel)\b(?:[^>"']|"[^"]*"|'[^']*')*>([\s\S]*?)(?:<\/(?:wave_parallel|parallel_world|lk_parallel)\s*>|(?=\n\s*(?:(?:🎮|⚽|📊|🏢|📋|🧭|🗓️|⛰️|✍️?|🌐|🌌|🔮|🧬|💼)\s*\[|<\/?(?:mvu_state|UpdateVariable|lk_choices|lk[\s_-]*status|lk[\s_-]*memo|wave_mind|lk[\s_-]*mind)\b))|$)/gi,
     (_m, body: string) => {
       const cleaned = cleanExtractedParallelBody(
         restoreRawHtmlAndScriptBlocks(String(body || ''), protectedHtml.blocks),
@@ -161,6 +183,11 @@ function extractCollapsibleSidePanels(
       if (cleaned) parallelParts.push(cleaned);
       return '\n';
     },
+  );
+  // Strip any leftover orphan closing </lk_parallel> / </wave_parallel> / </parallel_world> tags
+  working = working.replace(
+    /<\/(?:wave_parallel|parallel_world|lk_parallel)\s*>/gi,
+    '',
   );
 
   // 2. Extract bracketed / markdown-headed sections ([Thế giới song song] / [Sổ tuyến ẩn])
@@ -1017,13 +1044,16 @@ const TURN_SUMMARY_TAG_RE =
  * 3. Standalone `◇` lines or trailing `◇` at the end of a line/block
  * Strictly preserves all preset HTML/classes/styles, `<script>`, `<style>`, `<StatusPlaceHolderV300/>`, and HUD.
  */
-function sanitizeLeakedDisplayMarkers(raw: string): string {
+function sanitizeLeakedDisplayMarkers(
+  raw: string,
+  options?: { preserveReadableStatusBlocks?: boolean },
+): string {
   if (!raw) return raw;
   const hasLkpProseOn = raw.includes('lkp-prose-on');
   const hasQuadColon = raw.includes('::::');
   const hasDiamond = raw.includes('◇');
-  const hasLkStampOrMemo = /lk_(?:stamp|memo)/i.test(raw);
-  if (!hasLkpProseOn && !hasQuadColon && !hasDiamond && !hasLkStampOrMemo) {
+  const hasLkFeatureTag = /lk[\s_-]*(?:stamp|memo|parallel|status)/i.test(raw);
+  if (!hasLkpProseOn && !hasQuadColon && !hasDiamond && !hasLkFeatureTag) {
     return raw;
   }
 
@@ -1045,8 +1075,8 @@ function sanitizeLeakedDisplayMarkers(raw: string): string {
     );
   }
 
-  if (hasLkStampOrMemo) {
-    working = stripLkStampAndMemoTags(working);
+  if (hasLkFeatureTag) {
+    working = stripLkStampAndMemoTags(working, options);
   }
 
   if (hasLkpProseOn) {
@@ -7238,9 +7268,14 @@ export function compileStoryTextToHtml(
   const useCache = options.useCache !== false;
   const text = showRawTags
     ? rawAuditStripped
-    : sanitizeFateUiSpeakerTokens(stripTechnicalAiTags(rawAuditStripped), {
-        isStreaming: !useCache,
-      });
+    : sanitizeFateUiSpeakerTokens(
+        stripTechnicalAiTags(rawAuditStripped, {
+          preserveReadableStatusBlocks: true,
+        }),
+        {
+          isStreaming: !useCache,
+        },
+      );
   const query = (options.highlightQuery || '').trim();
   const charMatcher = options.charMatcher || EMPTY_CHAR_MATCHER;
   const emptyPlaceholder = options.emptyPlaceholder || '';
@@ -7285,6 +7320,7 @@ export function compileStoryTextToHtml(
             .replace(/<lk_review\b[^>]*>[\s\S]*?<\/lk_review\s*>/gi, '')
             .replace(/<lk_review\b[^>]*>[\s\S]*$/gi, '')
         : text,
+      { preserveReadableStatusBlocks: true },
     );
 
     // Beautify any <Tổng kết>...</Tổng kết> block into a compact structured card token before Markdown formatting
@@ -7557,8 +7593,36 @@ export function compileStoryTextToHtml(
           continue;
         }
 
+        // Kính Giới <lk_status>...</lk_status> block (including unclosed tail): render as collapsible status HUD card
+        if (/^<lk_status\b[^>]*>$/i.test(trimmed)) {
+          const statusLines: string[] = [];
+          i += 1;
+          while (
+            i < lines.length &&
+            !/^<\/lk_status\s*>$/i.test(lines[i].trim())
+          ) {
+            if (STRICT_NON_DIVIDER_BOUNDARY_RE.test(lines[i])) {
+              break;
+            }
+            statusLines.push(lines[i]);
+            i += 1;
+          }
+          if (i < lines.length && /^<\/lk_status\s*>$/i.test(lines[i].trim())) {
+            i += 1;
+          }
+          const joinedStatus = statusLines.join('\n').trim();
+          if (joinedStatus && !isMachineMetadataInnerText(joinedStatus)) {
+            chunks.push(renderCollapsibleHudHtml(statusLines));
+          }
+          continue;
+        }
+        if (/^<\/lk_status\s*>$/i.test(trimmed)) {
+          i += 1;
+          continue;
+        }
+
         // Inline Tiếng lòng XML block (<wave_mind>, <inner_thought>, or Kính Giới <lk_mind character="...">)
-        const openMindMatch = /^<(?:wave_mind|inner_thought|lk_mind)\b([^>]*)>$/i.exec(
+        const openMindMatch = /^<(?:wave_mind|inner_thought|lk[\s_-]*mind)\b([^>]*)>$/i.exec(
           trimmed,
         );
         if (openMindMatch) {
@@ -7577,7 +7641,7 @@ export function compileStoryTextToHtml(
           i += 1;
           while (
             i < lines.length &&
-            !/^<\/(?:wave_mind|inner_thought|lk_mind)\s*>$/i.test(lines[i].trim())
+            !/^<\/(?:wave_mind|inner_thought|lk[\s_-]*mind)\s*>$/i.test(lines[i].trim())
           ) {
             mindLines.push(lines[i]);
             i += 1;
@@ -7587,7 +7651,7 @@ export function compileStoryTextToHtml(
           if (mindHtml) chunks.push(mindHtml);
           continue;
         }
-        if (/^<\/(?:wave_mind|inner_thought|lk_mind)\s*>$/i.test(trimmed)) {
+        if (/^<\/(?:wave_mind|inner_thought|lk[\s_-]*mind)\s*>$/i.test(trimmed)) {
           i += 1;
           continue;
         }

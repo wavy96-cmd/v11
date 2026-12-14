@@ -79,94 +79,212 @@ const WEBNOVEL_CONTEXT_HINT_RE =
   /(?:KHỞI\s*ĐIỂM|<\/?fate_ui\b|:::(?:wechat|notification|bank|contract|forum|weibo|dashboard|tangyuan|thangyuan|zhagao|novel)\b|Mật\s*Ong|Thang\s*Viên|Bánh\s*Rán|hậu\s*đài\s*tác\s*giả|bản\s*thảo|bút\s*danh|độc\s*giả|tỷ\s*lệ\s*đọc\s*tiếp|cất\s*giữ|phiếu\s*đề\s*cử)/i;
 
 const LK_TAG_ATTRS_SRC = `(?:[^>"']|"[^"]*"|'[^']*')*`;
+const LK_ANY_FEATURE_FAST_RE = /lk[\s_-]*(?:stamp|memo|parallel|status)/i;
 const LK_ESCAPED_TAG_RE =
-  /(?:&lt;|＜)\s*(\/?)\s*(lk_stamp|lk_memo)\b((?:(?!(?:&gt;|＞))[\s\S])*?)(\/?)\s*(?:&gt;|＞)/gi;
+  /(?:&lt;|＜)\s*(\/?)\s*(lk[\s_-]*(?:stamp|memo|parallel|status))\b((?:(?!(?:&gt;|＞))[\s\S])*?)(\/?)\s*(?:&gt;|＞)/gi;
+const LK_RAW_VARIANT_TAG_RE = new RegExp(
+  `<\\s*(\\/?)\\s*(lk[\\s_-]*(?:stamp|memo|parallel|status))\\b(${LK_TAG_ATTRS_SRC})(\\/?)\\s*>`,
+  'gi',
+);
 const LK_BACKTICK_WRAP_RE = new RegExp(
-  '`+(<\\s*\\/?\\s*(?:lk_stamp|lk_memo)\\b' + LK_TAG_ATTRS_SRC + '\\/?\\s*>)`+',
+  '`+(<\\/?(?:lk_stamp|lk_memo|lk_parallel|lk_status)\\b' + LK_TAG_ATTRS_SRC + '\\/?\\s*>)`+',
   'gi',
 );
 const LK_EMPTY_WRAPPER_SELF_RE = new RegExp(
-  `<(p|span)\\b[^>]*>[ \\t\\u00a0\\u3000]*<\\s*(?:lk_stamp|lk_memo)\\b${LK_TAG_ATTRS_SRC}\\/\\s*>[ \\t\\u00a0\\u3000]*<\\/\\1\\s*>`,
+  `<(p|span)\\b[^>]*>[ \\t\\u00a0\\u3000]*<(?:lk_stamp|lk_memo|lk_parallel|lk_status)\\b${LK_TAG_ATTRS_SRC}\\/\\s*>[ \\t\\u00a0\\u3000]*<\\/\\1\\s*>`,
   'gi',
 );
 const LK_EMPTY_WRAPPER_MEMO_RE = new RegExp(
-  `<(p|span)\\b[^>]*>[ \\t\\u00a0\\u3000]*<\\s*lk_memo\\b${LK_TAG_ATTRS_SRC}>[\\s\\S]*?<\\/\\s*lk_memo\\s*>[ \\t\\u00a0\\u3000]*<\\/\\1\\s*>`,
+  `<(p|span)\\b[^>]*>[ \\t\\u00a0\\u3000]*<lk_memo\\b${LK_TAG_ATTRS_SRC}>[\\s\\S]*?<\\/lk_memo\\s*>[ \\t\\u00a0\\u3000]*<\\/\\1\\s*>`,
   'gi',
 );
 const LK_MEMO_PAIRED_RE = new RegExp(
-  `<\\s*lk_memo\\b${LK_TAG_ATTRS_SRC}>[\\s\\S]*?<\\/\\s*lk_memo\\s*>`,
+  `<lk_memo\\b${LK_TAG_ATTRS_SRC}>[\\s\\S]*?<\\/lk_memo\\s*>`,
   'gi',
 );
 const LK_MEMO_ANY_TAG_RE = new RegExp(
-  `<\\s*\\/?\\s*lk_memo\\b${LK_TAG_ATTRS_SRC}\\/?\\s*>`,
+  `<\\/?lk_memo\\b${LK_TAG_ATTRS_SRC}\\/?\\s*>`,
   'gi',
 );
 const LK_STAMP_SELF_CLOSING_LINE_START_RE = new RegExp(
-  `(^|\\r?\\n)[ \\t]*<\\s*lk_stamp\\b${LK_TAG_ATTRS_SRC}\\/\\s*>[ \\t]*`,
+  `(^|\\r?\\n)[ \\t]*<lk_stamp\\b${LK_TAG_ATTRS_SRC}\\/\\s*>[ \\t]*`,
   'gi',
 );
 const LK_STAMP_SELF_CLOSING_RE = new RegExp(
-  `<\\s*lk_stamp\\b${LK_TAG_ATTRS_SRC}\\/\\s*>`,
+  `<lk_stamp\\b${LK_TAG_ATTRS_SRC}\\/\\s*>`,
   'gi',
 );
 const LK_STAMP_PAIRED_RE = new RegExp(
-  `<\\s*lk_stamp\\b${LK_TAG_ATTRS_SRC}>([\\s\\S]*?)<\\/\\s*lk_stamp\\s*>`,
+  `<lk_stamp\\b${LK_TAG_ATTRS_SRC}>([\\s\\S]*?)<\\/lk_stamp\\s*>`,
   'gi',
 );
 const LK_STAMP_ORPHAN_LINE_START_RE = new RegExp(
-  `(^|\\r?\\n)[ \\t]*<\\s*\\/?\\s*lk_stamp\\b${LK_TAG_ATTRS_SRC}\\/?\\s*>[ \\t]*`,
+  `(^|\\r?\\n)[ \\t]*<\\/?lk_stamp\\b${LK_TAG_ATTRS_SRC}\\/?\\s*>[ \\t]*`,
   'gi',
 );
 const LK_STAMP_ORPHAN_TAG_RE = new RegExp(
-  `<\\s*\\/?\\s*lk_stamp\\b${LK_TAG_ATTRS_SRC}\\/?\\s*>`,
+  `<\\/?lk_stamp\\b${LK_TAG_ATTRS_SRC}\\/?\\s*>`,
+  'gi',
+);
+const LK_PARALLEL_SELF_CLOSING_LINE_START_RE = new RegExp(
+  `(^|\\r?\\n)[ \\t]*<lk_parallel\\b${LK_TAG_ATTRS_SRC}\\/\\s*>[ \\t]*`,
+  'gi',
+);
+const LK_PARALLEL_SELF_CLOSING_RE = new RegExp(
+  `<lk_parallel\\b${LK_TAG_ATTRS_SRC}\\/\\s*>`,
+  'gi',
+);
+const LK_PARALLEL_ORPHAN_LINE_START_RE = new RegExp(
+  `(^|\\r?\\n)[ \\t]*<\\/?lk_parallel\\b${LK_TAG_ATTRS_SRC}\\/?\\s*>[ \\t]*`,
+  'gi',
+);
+const LK_PARALLEL_ORPHAN_TAG_RE = new RegExp(
+  `<\\/?lk_parallel\\b${LK_TAG_ATTRS_SRC}\\/?\\s*>`,
+  'gi',
+);
+const LK_STATUS_SELF_CLOSING_LINE_START_RE = new RegExp(
+  `(^|\\r?\\n)[ \\t]*<lk_status\\b${LK_TAG_ATTRS_SRC}\\/\\s*>[ \\t]*`,
+  'gi',
+);
+const LK_STATUS_SELF_CLOSING_RE = new RegExp(
+  `<lk_status\\b${LK_TAG_ATTRS_SRC}\\/\\s*>`,
+  'gi',
+);
+const LK_STATUS_PAIRED_RE = new RegExp(
+  `<lk_status\\b${LK_TAG_ATTRS_SRC}>([\\s\\S]*?)<\\/lk_status\\s*>`,
+  'gi',
+);
+const LK_STATUS_OPEN_ONLY_RE = new RegExp(
+  `<lk_status\\b${LK_TAG_ATTRS_SRC}>`,
+  'gi',
+);
+const LK_STATUS_CLOSE_ONLY_RE = /<\/lk_status\s*>/gi;
+const LK_STATUS_ORPHAN_LINE_START_RE = new RegExp(
+  `(^|\\r?\\n)[ \\t]*<\\/?lk_status\\b${LK_TAG_ATTRS_SRC}\\/?\\s*>[ \\t]*`,
+  'gi',
+);
+const LK_STATUS_ORPHAN_TAG_RE = new RegExp(
+  `<\\/?lk_status\\b${LK_TAG_ATTRS_SRC}\\/?\\s*>`,
   'gi',
 );
 
-/**
- * Strips all `<lk_stamp...>` (opening scene header area) and `<lk_memo...>`
- * (parallel world / turn tail) tags — including paired, self-closing `/>`,
- * attributed, multi-line, and HTML-escaped forms — while keeping visible
- * location, time, and narrative text intact and tidying leftover blank lines.
- */
-export function stripLkStampAndMemoTags(raw: string): string {
-  if (!raw || !/lk_(?:stamp|memo)/i.test(raw)) return raw;
+export function isMachineMetadataInnerText(trimmed: string): boolean {
+  if (!trimmed) return true;
+  if (/^\{[\s\S]*\}$/.test(trimmed)) return true;
+  if (/^\[[\s\S]*\{[\s\S]*\}[\s\S]*\]$/.test(trimmed)) return true;
+  if (
+    /^(?:[a-z_][a-z0-9_-]*\s*=\s*[^|\n]+(?:\s*[|;,]\s*|\s*\r?\n\s*)?)+$/i.test(
+      trimmed,
+    )
+  ) {
+    return true;
+  }
+  return false;
+}
 
+/**
+ * Strips/normalizes `<lk_stamp...>`, `<lk_memo...>`, `<lk_parallel...>`, and `<lk_status...>`
+ * tags (including spaced/underscored/hyphenated variants, paired, self-closing `/>`, unclosed,
+ * attributed, multi-line, and HTML-escaped forms) while preserving visible location/time
+ * headers, story prose, and valid feature content.
+ */
+export function stripLkStampAndMemoTags(
+  raw: string,
+  options?: { preserveReadableStatusBlocks?: boolean },
+): string {
+  if (!raw || !LK_ANY_FEATURE_FAST_RE.test(raw)) return raw;
+
+  const preserveReadableStatusBlocks = Boolean(
+    options?.preserveReadableStatusBlocks,
+  );
+
+  // 1. Canonicalize escaped, fullwidth, spaced, and hyphenated tag names
   let out = raw
-    // Normalize HTML-escaped / fullwidth <lk_stamp...> and <lk_memo...> tags
     .replace(
       LK_ESCAPED_TAG_RE,
-      (_m, closeSlash: string, tagName: string, attrs: string, selfSlash: string) =>
-        `<${closeSlash}${tagName}${attrs}${selfSlash}>`,
+      (
+        _m,
+        closeSlash: string,
+        rawName: string,
+        attrs: string,
+        selfSlash: string,
+      ) => {
+        const canon = rawName.toLowerCase().replace(/[\s_-]+/g, '_');
+        return `<${closeSlash}${canon}${attrs}${selfSlash}>`;
+      },
     )
-    // Unwrap accidental inline backticks around bare tags
+    .replace(
+      LK_RAW_VARIANT_TAG_RE,
+      (
+        _m,
+        closeSlash: string,
+        rawName: string,
+        attrs: string,
+        selfSlash: string,
+      ) => {
+        const canon = rawName.toLowerCase().replace(/[\s_-]+/g, '_');
+        return `<${closeSlash}${canon}${attrs}${selfSlash}>`;
+      },
+    )
+    // Unwrap accidental inline backticks around bare feature tags
     .replace(LK_BACKTICK_WRAP_RE, '$1')
-    // Remove <p>/<span> wrappers that solely contain a hidden stamp/memo tag
+    // Remove <p>/<span> wrappers that solely contain a hidden tag
     .replace(LK_EMPTY_WRAPPER_MEMO_RE, '')
     .replace(LK_EMPTY_WRAPPER_SELF_RE, '')
     // Remove paired <lk_memo...>...</lk_memo> blocks and any self-closing/stray <lk_memo...> tags
     .replace(LK_MEMO_PAIRED_RE, '')
     .replace(LK_MEMO_ANY_TAG_RE, '')
-    // Remove self-closing <lk_stamp .../> tags (handling leading inline spacing at start of line)
+    // Remove self-closing <lk_stamp .../> tags
     .replace(LK_STAMP_SELF_CLOSING_LINE_START_RE, '$1')
     .replace(LK_STAMP_SELF_CLOSING_RE, '')
-    // Handle paired <lk_stamp ...>...</lk_stamp>: drop machine metadata, unwrap readable scene header text
+    // Paired <lk_stamp ...>...</lk_stamp>: drop machine metadata, unwrap readable scene header text
     .replace(LK_STAMP_PAIRED_RE, (_m, inner: string) => {
       const trimmed = String(inner || '').trim();
-      if (!trimmed) return '';
-      if (
-        /^\{[\s\S]*\}$/.test(trimmed) ||
-        /^\[[\s\S]*\{[\s\S]*\}[\s\S]*\]$/.test(trimmed) ||
-        /^(?:[a-z_][a-z0-9_-]*\s*=\s*[^|\n]+(?:\s*[|;,]\s*|\s*\r?\n\s*)?)+$/i.test(
-          trimmed,
-        )
-      ) {
-        return '';
-      }
+      if (isMachineMetadataInnerText(trimmed)) return '';
       return trimmed;
     })
     // Remove any remaining orphan <lk_stamp ...> or </lk_stamp> tags
     .replace(LK_STAMP_ORPHAN_LINE_START_RE, '$1')
-    .replace(LK_STAMP_ORPHAN_TAG_RE, '');
+    .replace(LK_STAMP_ORPHAN_TAG_RE, '')
+    // Remove self-closing or leftover orphan <lk_parallel ...> / </lk_parallel> tags
+    .replace(LK_PARALLEL_SELF_CLOSING_LINE_START_RE, '$1')
+    .replace(LK_PARALLEL_SELF_CLOSING_RE, '')
+    .replace(LK_PARALLEL_ORPHAN_LINE_START_RE, '$1')
+    .replace(LK_PARALLEL_ORPHAN_TAG_RE, '')
+    // Remove self-closing <lk_status .../> tags
+    .replace(LK_STATUS_SELF_CLOSING_LINE_START_RE, '$1')
+    .replace(LK_STATUS_SELF_CLOSING_RE, '');
+
+  if (preserveReadableStatusBlocks) {
+    // Keep readable <lk_status> blocks tokenized on clean line boundaries for collapsible HUD rendering
+    const preservedStatusTokens: string[] = [];
+    out = out.replace(LK_STATUS_PAIRED_RE, (_m, inner: string) => {
+      const trimmed = String(inner || '').trim();
+      if (isMachineMetadataInnerText(trimmed)) return '';
+      const idx = preservedStatusTokens.length;
+      preservedStatusTokens.push(`\n<lk_status>\n${trimmed}\n</lk_status>\n`);
+      return `\uE00DARKLKSTAT_${idx}\uE00E`;
+    });
+    // Strip orphan closing </lk_status> that had no opener, normalize unclosed <lk_status ...> opener
+    out = out
+      .replace(LK_STATUS_CLOSE_ONLY_RE, '')
+      .replace(LK_STATUS_OPEN_ONLY_RE, '\n<lk_status>\n');
+    if (preservedStatusTokens.length > 0) {
+      out = out.replace(
+        /\uE00DARKLKSTAT_(\d+)\uE00E/g,
+        (_m, idxStr: string) => preservedStatusTokens[Number(idxStr)] ?? '',
+      );
+    }
+  } else {
+    out = out
+      .replace(LK_STATUS_PAIRED_RE, (_m, inner: string) => {
+        const trimmed = String(inner || '').trim();
+        if (isMachineMetadataInnerText(trimmed)) return '';
+        return trimmed;
+      })
+      .replace(LK_STATUS_ORPHAN_LINE_START_RE, '$1')
+      .replace(LK_STATUS_ORPHAN_TAG_RE, '');
+  }
 
   if (out !== raw) {
     out = out
@@ -183,12 +301,15 @@ export function stripLkStampAndMemoTags(raw: string): string {
  * Strip technical metadata tags (<UpdateVariable>, <Analysis>, <JSONPatch>, <thinking>)
  * and unwrap <content>...</content> cleanly for display.
  */
-export function stripTechnicalAiTags(raw: string): string {
+export function stripTechnicalAiTags(
+  raw: string,
+  options?: { preserveReadableStatusBlocks?: boolean },
+): string {
   if (!raw) return '';
   let out = raw;
   out = out.replace(TECHNICAL_TAG_BLOCK_RE, '');
   out = out.replace(STRAY_TECHNICAL_TAG_RE, '');
-  out = stripLkStampAndMemoTags(out);
+  out = stripLkStampAndMemoTags(out, options);
   if (
     out.includes('lkp-prose-on') ||
     out.includes('::::') ||
