@@ -62,6 +62,7 @@ import {
   FateUiRenderer,
   hasFateUiMarkup,
   splitStoryIntoFateUiSegments,
+  stripLkStampAndMemoTags,
   stripTechnicalAiTags,
   type StoryFateUiSegment,
 } from './FateUiRenderer';
@@ -87,7 +88,8 @@ const STRICT_NON_DIVIDER_BOUNDARY_RE =
 const DIVIDER_ONLY_LINE_RE = /^\s*(?:[-*_]{3,}|═{3,}|─{3,}|━{3,})\s*$/;
 
 function cleanExtractedParallelBody(rawBody: string): string {
-  const lines = String(rawBody || '').split(/\r?\n/);
+  const sanitizedBody = stripLkStampAndMemoTags(String(rawBody || ''));
+  const lines = sanitizedBody.split(/\r?\n/);
   const cleaned: string[] = [];
   for (let i = 0; i < lines.length; i += 1) {
     const trimmed = lines[i].trim();
@@ -1020,7 +1022,8 @@ function sanitizeLeakedDisplayMarkers(raw: string): string {
   const hasLkpProseOn = raw.includes('lkp-prose-on');
   const hasQuadColon = raw.includes('::::');
   const hasDiamond = raw.includes('◇');
-  if (!hasLkpProseOn && !hasQuadColon && !hasDiamond) {
+  const hasLkStampOrMemo = /lk_(?:stamp|memo)/i.test(raw);
+  if (!hasLkpProseOn && !hasQuadColon && !hasDiamond && !hasLkStampOrMemo) {
     return raw;
   }
 
@@ -1040,6 +1043,10 @@ function sanitizeLeakedDisplayMarkers(raw: string): string {
         return `\uE00BARKCLEANSS_${idx}\uE00C`;
       },
     );
+  }
+
+  if (hasLkStampOrMemo) {
+    working = stripLkStampAndMemoTags(working);
   }
 
   if (hasLkpProseOn) {
@@ -6086,7 +6093,7 @@ function compileLkpDisplayHtml(
       const el = child as Element;
       const tag = el.tagName.toLowerCase();
 
-      if (LKP_FORBIDDEN_SUBTREE_TAGS.has(tag)) {
+      if (LKP_FORBIDDEN_SUBTREE_TAGS.has(tag) || tag === 'lk_memo') {
         parent.removeChild(el);
         continue;
       }

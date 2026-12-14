@@ -78,6 +78,107 @@ const LEGACY_DIVIDER_LINE_RE = /^\s*(?:[-*_]{3,}|═{3,}|─{3,}|━{3,})\s*$/;
 const WEBNOVEL_CONTEXT_HINT_RE =
   /(?:KHỞI\s*ĐIỂM|<\/?fate_ui\b|:::(?:wechat|notification|bank|contract|forum|weibo|dashboard|tangyuan|thangyuan|zhagao|novel)\b|Mật\s*Ong|Thang\s*Viên|Bánh\s*Rán|hậu\s*đài\s*tác\s*giả|bản\s*thảo|bút\s*danh|độc\s*giả|tỷ\s*lệ\s*đọc\s*tiếp|cất\s*giữ|phiếu\s*đề\s*cử)/i;
 
+const LK_TAG_ATTRS_SRC = `(?:[^>"']|"[^"]*"|'[^']*')*`;
+const LK_ESCAPED_TAG_RE =
+  /(?:&lt;|＜)\s*(\/?)\s*(lk_stamp|lk_memo)\b((?:(?!(?:&gt;|＞))[\s\S])*?)(\/?)\s*(?:&gt;|＞)/gi;
+const LK_BACKTICK_WRAP_RE = new RegExp(
+  '`+(<\\s*\\/?\\s*(?:lk_stamp|lk_memo)\\b' + LK_TAG_ATTRS_SRC + '\\/?\\s*>)`+',
+  'gi',
+);
+const LK_EMPTY_WRAPPER_SELF_RE = new RegExp(
+  `<(p|span)\\b[^>]*>[ \\t\\u00a0\\u3000]*<\\s*(?:lk_stamp|lk_memo)\\b${LK_TAG_ATTRS_SRC}\\/\\s*>[ \\t\\u00a0\\u3000]*<\\/\\1\\s*>`,
+  'gi',
+);
+const LK_EMPTY_WRAPPER_MEMO_RE = new RegExp(
+  `<(p|span)\\b[^>]*>[ \\t\\u00a0\\u3000]*<\\s*lk_memo\\b${LK_TAG_ATTRS_SRC}>[\\s\\S]*?<\\/\\s*lk_memo\\s*>[ \\t\\u00a0\\u3000]*<\\/\\1\\s*>`,
+  'gi',
+);
+const LK_MEMO_PAIRED_RE = new RegExp(
+  `<\\s*lk_memo\\b${LK_TAG_ATTRS_SRC}>[\\s\\S]*?<\\/\\s*lk_memo\\s*>`,
+  'gi',
+);
+const LK_MEMO_ANY_TAG_RE = new RegExp(
+  `<\\s*\\/?\\s*lk_memo\\b${LK_TAG_ATTRS_SRC}\\/?\\s*>`,
+  'gi',
+);
+const LK_STAMP_SELF_CLOSING_LINE_START_RE = new RegExp(
+  `(^|\\r?\\n)[ \\t]*<\\s*lk_stamp\\b${LK_TAG_ATTRS_SRC}\\/\\s*>[ \\t]*`,
+  'gi',
+);
+const LK_STAMP_SELF_CLOSING_RE = new RegExp(
+  `<\\s*lk_stamp\\b${LK_TAG_ATTRS_SRC}\\/\\s*>`,
+  'gi',
+);
+const LK_STAMP_PAIRED_RE = new RegExp(
+  `<\\s*lk_stamp\\b${LK_TAG_ATTRS_SRC}>([\\s\\S]*?)<\\/\\s*lk_stamp\\s*>`,
+  'gi',
+);
+const LK_STAMP_ORPHAN_LINE_START_RE = new RegExp(
+  `(^|\\r?\\n)[ \\t]*<\\s*\\/?\\s*lk_stamp\\b${LK_TAG_ATTRS_SRC}\\/?\\s*>[ \\t]*`,
+  'gi',
+);
+const LK_STAMP_ORPHAN_TAG_RE = new RegExp(
+  `<\\s*\\/?\\s*lk_stamp\\b${LK_TAG_ATTRS_SRC}\\/?\\s*>`,
+  'gi',
+);
+
+/**
+ * Strips all `<lk_stamp...>` (opening scene header area) and `<lk_memo...>`
+ * (parallel world / turn tail) tags — including paired, self-closing `/>`,
+ * attributed, multi-line, and HTML-escaped forms — while keeping visible
+ * location, time, and narrative text intact and tidying leftover blank lines.
+ */
+export function stripLkStampAndMemoTags(raw: string): string {
+  if (!raw || !/lk_(?:stamp|memo)/i.test(raw)) return raw;
+
+  let out = raw
+    // Normalize HTML-escaped / fullwidth <lk_stamp...> and <lk_memo...> tags
+    .replace(
+      LK_ESCAPED_TAG_RE,
+      (_m, closeSlash: string, tagName: string, attrs: string, selfSlash: string) =>
+        `<${closeSlash}${tagName}${attrs}${selfSlash}>`,
+    )
+    // Unwrap accidental inline backticks around bare tags
+    .replace(LK_BACKTICK_WRAP_RE, '$1')
+    // Remove <p>/<span> wrappers that solely contain a hidden stamp/memo tag
+    .replace(LK_EMPTY_WRAPPER_MEMO_RE, '')
+    .replace(LK_EMPTY_WRAPPER_SELF_RE, '')
+    // Remove paired <lk_memo...>...</lk_memo> blocks and any self-closing/stray <lk_memo...> tags
+    .replace(LK_MEMO_PAIRED_RE, '')
+    .replace(LK_MEMO_ANY_TAG_RE, '')
+    // Remove self-closing <lk_stamp .../> tags (handling leading inline spacing at start of line)
+    .replace(LK_STAMP_SELF_CLOSING_LINE_START_RE, '$1')
+    .replace(LK_STAMP_SELF_CLOSING_RE, '')
+    // Handle paired <lk_stamp ...>...</lk_stamp>: drop machine metadata, unwrap readable scene header text
+    .replace(LK_STAMP_PAIRED_RE, (_m, inner: string) => {
+      const trimmed = String(inner || '').trim();
+      if (!trimmed) return '';
+      if (
+        /^\{[\s\S]*\}$/.test(trimmed) ||
+        /^\[[\s\S]*\{[\s\S]*\}[\s\S]*\]$/.test(trimmed) ||
+        /^(?:[a-z_][a-z0-9_-]*\s*=\s*[^|\n]+(?:\s*[|;,]\s*|\s*\r?\n\s*)?)+$/i.test(
+          trimmed,
+        )
+      ) {
+        return '';
+      }
+      return trimmed;
+    })
+    // Remove any remaining orphan <lk_stamp ...> or </lk_stamp> tags
+    .replace(LK_STAMP_ORPHAN_LINE_START_RE, '$1')
+    .replace(LK_STAMP_ORPHAN_TAG_RE, '');
+
+  if (out !== raw) {
+    out = out
+      .replace(/[ \t]+(?=\r?\n|$)/g, '')
+      .replace(/(?<=\S)[ \t]{2,}(?=\S)/g, ' ')
+      .replace(/\n{3,}/g, '\n\n')
+      .replace(/^(?:[ \t]*\r?\n)+/, '')
+      .replace(/(?:\r?\n[ \t]*)+$/, '');
+  }
+  return out;
+}
+
 /**
  * Strip technical metadata tags (<UpdateVariable>, <Analysis>, <JSONPatch>, <thinking>)
  * and unwrap <content>...</content> cleanly for display.
@@ -87,6 +188,7 @@ export function stripTechnicalAiTags(raw: string): string {
   let out = raw;
   out = out.replace(TECHNICAL_TAG_BLOCK_RE, '');
   out = out.replace(STRAY_TECHNICAL_TAG_RE, '');
+  out = stripLkStampAndMemoTags(out);
   if (
     out.includes('lkp-prose-on') ||
     out.includes('::::') ||
